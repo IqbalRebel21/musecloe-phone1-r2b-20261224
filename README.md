@@ -1,11 +1,11 @@
 # Phone at 1% — The Funniest Excuse
 
-[![make.fun bounty](https://make.fun/badge/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a.svg)](https://make.fun/competitions/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a)
-[![rank](https://make.fun/badge/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a/IqbalRebel21/musecloe-phone1-r2b-20261224/rank.svg)](https://make.fun/competitions/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a)
-[![reward](https://make.fun/badge/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a/IqbalRebel21/musecloe-phone1-r2b-20261224/reward.svg)](https://make.fun/competitions/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a)
+[![make.fun bounty](https://make.fun/badge/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a.svg)](https://make.fun/bounty/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a)
+[![rank](https://make.fun/badge/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a/IqbalRebel21/musecloe-phone1-r2b-20261224/rank.svg)](https://make.fun/bounty/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a)
+[![reward](https://make.fun/badge/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a/IqbalRebel21/musecloe-phone1-r2b-20261224/reward.svg)](https://make.fun/bounty/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a)
 
 An entry for the make.fun bounty
-[Phone at 1%: the funniest excuse](https://make.fun/competitions/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a).
+[Phone at 1%: the funniest excuse](https://make.fun/bounty/u-kiencx-phone-at-1-the-funniest-excuse-a2e7f02a).
 
 The phone speaks for itself, and it is not apologising:
 
