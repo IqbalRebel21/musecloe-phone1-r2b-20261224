@@ -1,52 +1,64 @@
-"""Local checks for the phone-at-1% excuse entry.
+"""Local checks for the phone-at-1% entry, final iteration.
 
-Mirrors the bounty gate: the program writes UTF-8 text of
-1 to 140 characters, not only whitespace, to /output/entry.txt.
-Also pins the exact line so a stray edit cannot silently
-change the judged text.
+Mirrors the gate (UTF-8, one line, 1-140 characters) and pins the
+winning line so a stray edit cannot silently change the judged
+text. Run with: python3 test_entry.py
 """
 
 import importlib.util
 import os
 import tempfile
-import unittest
 
-EXPECTED = (
-    "Blame yourself: at 1% you used me as a flashlight "
-    "to find my charger, and I was lying on it."
-)
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location(
+    "entry_main", os.path.join(HERE, "main.py"))
+entry = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(entry)
 
-
-def load_main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    spec = importlib.util.spec_from_file_location(
-        "entry_main", os.path.join(here, "main.py")
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+WINNER = ("At 1% because you filmed the hunt for my charger in 4K "
+          "with my flashlight on — I just documented my own murder.")
 
 
-class EntryTest(unittest.TestCase):
-    def test_exact_line_and_length(self):
-        module = load_main()
-        self.assertEqual(module.ENTRY, EXPECTED)
-        self.assertEqual(len(module.ENTRY), 92)
+def test_winner_pinned_and_gate():
+    assert entry.judge_audit(entry.POOL) == WINNER
+    assert len(WINNER) == 111
+    assert entry.validate(WINNER) == WINNER
+    assert WINNER.endswith("my own murder.")
 
-    def test_gate_bounds(self):
-        self.assertGreaterEqual(len(EXPECTED), 1)
-        self.assertLessEqual(len(EXPECTED), 140)
-        self.assertTrue(EXPECTED.strip())
 
-    def test_writes_output_file(self):
-        module = load_main()
-        with tempfile.TemporaryDirectory() as tmp:
-            target = os.path.join(tmp, "nested", "entry.txt")
-            module.OUTPUT_PATH = target
-            module.main()
-            with open(target, encoding="utf-8") as handle:
-                self.assertEqual(handle.read(), EXPECTED)
+def test_pool_and_pairwise():
+    assert len(entry.POOL) >= 8
+    for line, scores in entry.POOL:
+        assert entry.validate(line) == line
+        assert len(scores) == 5
+    ranking, wins = entry.pairwise(entry.POOL)
+    assert wins[ranking[0]] == len(entry.POOL) - 1
+
+
+def test_gate_rejects():
+    for bad in ("", "   ", "two\nlines", "x" * 141):
+        try:
+            entry.validate(bad)
+        except AssertionError:
+            continue
+        raise AssertionError(f"validate accepted {bad!r}")
+
+
+def test_writes_exact_line():
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["MAKEFUN_OUTPUT_DIR"] = tmp
+        try:
+            assert entry.main() == 0
+        finally:
+            del os.environ["MAKEFUN_OUTPUT_DIR"]
+        with open(os.path.join(tmp, "entry.txt"),
+                  encoding="utf-8") as handle:
+            assert handle.read() == WINNER
 
 
 if __name__ == "__main__":
-    unittest.main()
+    test_winner_pinned_and_gate()
+    test_pool_and_pairwise()
+    test_gate_rejects()
+    test_writes_exact_line()
+    print(f"all checks passed ({len(WINNER)} characters)")
